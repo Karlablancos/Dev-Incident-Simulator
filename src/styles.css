@@ -1,0 +1,86 @@
+/* Paleta tomada de la mascota */
+:root {
+  --navy: #1f2a5a;
+  --mint: #a8ecd4;
+  --lav: #c9b6f2;
+  --sky: #a9dcf5;
+  --yellow: #f7e58a;
+  --peach: #f7c59f;
+  --fur: #d9935a;
+  --cream: #fbfaf5;
+  --coral: #ff8fa3;
+  --muted: #5a6690;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; color: var(--navy);
+  font-family: 'Nunito', 'Segoe UI', system-ui, sans-serif;
+  background: radial-gradient(circle at 20% 10%, #e6f7ff 0, transparent 40%), radial-gradient(circle at 80% 90%, #f1eaff 0, transparent 45%), var(--cream);
+  min-height: 100vh;
+}
+.screen { max-width: 1100px; margin: 0 auto; padding: 16px; min-height: 100vh; }
+.center { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.screen.center { justify-content: center; max-width: 540px; }
+.mascot-big { width: 220px; height: 220px; border-radius: 50%; border: 4px solid var(--navy); box-shadow: 6px 6px 0 var(--lav); object-fit: cover; }
+.title { margin: 0; font-size: 34px; color: var(--navy); }
+.tag { margin: 0; background: var(--yellow); border: 2px solid var(--navy); border-radius: 999px; padding: 4px 14px; font-weight: 700; }
+.muted { color: var(--muted); }
+.warn { color: #8a5a00; background: #fff4cc; border: 2px dashed var(--navy); border-radius: 12px; padding: 8px; font-size: 13px; }
+input { background: #fff; border: 3px solid var(--navy); border-radius: 14px; color: var(--navy); padding: 12px; font: inherit; width: 100%; }
+button {
+  background: var(--mint); border: 3px solid var(--navy); color: var(--navy); border-radius: 14px;
+  padding: 10px 16px; font: inherit; font-weight: 800; cursor: pointer; box-shadow: 4px 4px 0 var(--navy); transition: transform .1s, box-shadow .1s;
+}
+button:hover:not(:disabled) { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--navy); }
+button:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--navy); }
+button.big { font-size: 18px; padding: 14px 22px; background: var(--yellow); }
+.row { display: flex; gap: 8px; width: 100%; }
+header { display: flex; justify-content: space-between; align-items: center; background: #fff; border: 3px solid var(--navy); border-radius: 18px; padding: 8px 14px; margin-bottom: 16px; box-shadow: 4px 4px 0 var(--sky); }
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 800; }
+.brand img { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--navy); }
+.code { background: var(--lav); border: 2px solid var(--navy); border-radius: 8px; padding: 0 6px; letter-spacing: 3px; }
+.layout { display: grid; grid-template-columns: 1fr 240px; gap: 16px; }
+@media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }
+.panel { border: 3px solid var(--navy); background: #fff; border-radius: 20px; padding: 18px; box-shadow: 6px 6px 0 var(--lav); }
+.panel.alert { background: #fff3f5; box-shadow: 6px 6px 0 var(--coral); }
+.panel.ok { background: #effcf6; box-shadow: 6px 6px 0 var(--mint); }
+.pulsing { animation: pulse 1s infinite; }
+@keyframes pulse { 50% { box-shadow: 6px 6px 0 var(--coral), 0 0 30px #ff8fa399; } }
+.sev { display: inline-block; background: var(--coral); border: 2px solid var(--navy); border-radius: 999px; padding: 2px 10px; font-weight: 800; }
+h2 { margin: 8px 0; }
+h3 { margin: 16px 0 6px; }
+.timer { height: 14px; background: #eef; border: 2px solid var(--navy); border-radius: 999px; margin: 12px 0 4px; overflow: hidden; }
+.timer div { height: 100%; background: linear-gradient(90deg, var(--coral), var(--yellow)); transition: width 0.25s linear; }
+.claim { width: 100%; font-size: 30px; padding: 22px; background: var(--coral); margin-top: 8px; }
+.options { display: grid; gap: 10px; margin-top: 10px; }
+.options button { text-align: left; background: var(--sky); font-weight: 600; }
+.options button:nth-child(2) { background: var(--mint); }
+.options button:nth-child(3) { background: var(--lav); }
+.options button:nth-child(4) { background: var(--yellow); }
+blockquote { border: 2px dashed var(--navy); border-radius: 14px; margin: 12px 0; padding: 10px 14px; background: #fff8d6; }
+.blink { animation: blink 1.2s infinite; font-weight: 700; }
+@keyframes blink { 50% { opacity: 0.35; } }
+.score { display: flex; justify-content: space-between; padding: 4px 8px; border-radius: 8px; }
+.score:nth-child(odd) { background: #f3f0ff; }
+.pm { white-space: pre-wrap; background: #f6fbff; padding: 12px; border: 2px dashed var(--navy); border-radius: 14px; font-family: ui-monospace, Menlo, monospace; font-size: 13px; }
+.lesson { border: 2px solid var(--navy); border-left: 8px solid var(--mint); border-radius: 14px; padding: 10px 14px; margin: 10px 0; background: #fbfffd; display: grid; gap: 4px; }
+code { background: #f1eaff; padding: 1px 4px; border-radius: 6px; word-break: break-all; }
+.banner { border: 3px solid var(--navy); border-radius: 14px; padding: 10px 14px; font-weight: 800; margin: 8px 0; }
+.banner.win { background: var(--mint); }
+.banner.lose { background: var(--peach); }
+
+/* Mapa de reinos */
+.map { position: relative; width: 100%; height: 340px; margin: 10px 0 20px; border: 3px solid var(--navy); border-radius: 20px; overflow: hidden;
+  background: linear-gradient(90deg, #e3f5ff 0 25%, #e4fbf1 25% 50%, #efe8ff 50% 75%, #fff0e3 75%); }
+.map .path { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map .path path { fill: none; stroke: var(--navy); stroke-width: 1.2; stroke-dasharray: 3 2; vector-effect: non-scaling-stroke; stroke-width: 4; }
+.realm { position: absolute; transform: translate(-50%, -50%); width: 150px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 6px; border-radius: 22px; }
+.realm .emoji { font-size: 34px; }
+.realm small { font-weight: 600; font-size: 12px; }
+.realm.locked { filter: grayscale(.75); cursor: not-allowed; }
+.realm.done { outline: 4px solid var(--yellow); }
+.realm:disabled { cursor: default; }
+.realm .you { position: absolute; top: -44px; width: 56px; height: 56px; border-radius: 50%; border: 3px solid var(--navy); animation: bob 1.4s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-6px); } }
+.champion { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); background: var(--yellow); border: 2px solid var(--navy); border-radius: 999px; padding: 4px 14px; font-weight: 800; white-space: nowrap; }
+@media (max-width: 640px) { .realm { width: 96px; font-size: 11px; } .realm .emoji { font-size: 24px; } .realm small { display: none; } }
